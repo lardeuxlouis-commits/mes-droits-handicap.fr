@@ -531,6 +531,11 @@ def urg_dep(code, nom, g):
     return '<ul class="mdh-urg">' + "".join(f'<li><b>{E(a)}</b><span>{E(b)}</span><a href="{c}">{E(d)} →</a></li>' for a, b, c, d in li) + "</ul>"
 
 
+# 29/11/2026 : après la chute du 24/11 (3 jours après l'ajout de 79 pages départements), seules les 20 pages
+# d'origine restent dans l'index ; les autres restent en ligne en noindex, hors sitemap. Liste et règle : _data/index-departements.json.
+DEP_INDEX = set(json.load(open(os.path.join(ROOT, "_data", "index-departements.json"), encoding="utf-8"))["garder"])
+
+
 def page_dep(code):
     p = DP.page_dep(code)
     nom = p["nom"]
@@ -616,7 +621,8 @@ def page_dep(code):
                "author": person(), "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN + "/"}, "image": f"{DOMAIN}/img/demarches.jpg", "mainEntityOfPage": DOMAIN + path,
                "about": {"@type": "AdministrativeArea", "name": nom}},
               bc_schema([("Délais des MDPH", "/delais-mdph/"), (nom, path)]), faq_schema(p["faq"])]
-    return path, page(titre, desc, path, body, schema, "demarches", "delais-mdph", ("outils/delai-reponse-mdph", "Calculer mes dates (4 mois)"))
+    return path, page(titre, desc, path, body, schema, "demarches", "delais-mdph", ("outils/delai-reponse-mdph", "Calculer mes dates (4 mois)"),
+                      robots=None if d["slug"] in DEP_INDEX else "noindex")
 
 
 # --------------------------------------------------------------------------- outils
@@ -782,7 +788,8 @@ def main():
     write("/", accueil()); urls.append(("/", MODIFS.get("/", MAJ_DONNEES)))
     path, h = classement(); write(path, h); urls.append((path, MODIFS.get(path, MAJ_DONNEES)))
     for c in DP.PAGES_DEP:
-        path, h = page_dep(c); write(path, h); urls.append((path, MODIF_DEPS))
+        path, h = page_dep(c); write(path, h)
+        if DP.DEPS[c]["slug"] in DEP_INDEX: urls.append((path, MODIF_DEPS))
     for s in GUIDES:
         if s in CONTENUS:
             path, h = guide(CONTENUS[s]); write(path, h); urls.append((path, max(CONTENUS[s].get("date_verification", LANCEMENT), MODIFS.get(path, ""))))

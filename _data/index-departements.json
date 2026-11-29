@@ -1,0 +1,25 @@
+{
+ "regle": "pages /delais-mdph/<dep>/ gardées dans l'index : les 20 pages d'origine (15/11) et celles qui ont eu au moins 10 affichages Google du 01 au 29/11/2026. Les autres restent en ligne en noindex, hors sitemap (29/11/2026, après la chute du 24/11).",
+ "garder": [
+  "alpes-maritimes-06",
+  "bouches-du-rhone-13",
+  "dordogne-24",
+  "essonne-91",
+  "gironde-33",
+  "haute-garonne-31",
+  "hauts-de-seine-92",
+  "herault-34",
+  "isere-38",
+  "loire-atlantique-44",
+  "meurthe-et-moselle-54",
+  "nord-59",
+  "paris-75",
+  "pas-de-calais-62",
+  "rhone-et-metropole-de-lyon-69",
+  "seine-et-marne-77",
+  "seine-saint-denis-93",
+  "val-d-oise-95",
+  "val-de-marne-94",
+  "yvelines-78"
+ ]
+}
