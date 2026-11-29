@@ -612,7 +612,6 @@ def page_dep(code):
 <nav aria-label="Sommaire"><p class="mdh-lab">Sur cette page</p><ul class="mdh-toc">{"".join(toc)}<li><a href="#faq">Questions fréquentes</a></li></ul></nav>
 {"".join(corps)}
 {urg_dep(code, nom, g)}
-{produit_slot(True)}
 {faq_html(p["faq"])}
 <p class="mdh-src">Dates, définitions et limites de chaque chiffre {E(DP.de(nom))} sur la page <a href="/methode-et-sources/">méthode et sources</a>.</p>
 <section class="mdh-next" aria-labelledby="suite"><h2 id="suite">Pour aller plus loin</h2><ul>{nxt}</ul></section>
