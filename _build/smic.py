@@ -10,10 +10,10 @@ valeurs attendues autour de 12,51 € de l'heure et 1 897 € par mois, NON publ
 3. revoir aussi les tarifs de l'aidant familial de la PCH (contenu/pch.json), indexés sur le Smic net.
 """
 
-SMIC_HORAIRE = 12.31          # € brut de l'heure, en vigueur au 1er novembre 2026
-SMIC_MENSUEL = 1867.02        # € brut par mois (151,67 h), en vigueur au 1er novembre 2026
-SMIC_DATE = "1er novembre 2026"   # date de validité affichée sur le site (« valeurs au 1er novembre 2026 »)
-SMIC_SOURCE = ("Service-public.fr, Smic (F2300), vérifié le 1er juin 2026", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300")
+SMIC_HORAIRE = 12.51          # € brut de l'heure, en vigueur au 1er décembre 2026 (décret 2026-1082 du 25/11/2026)
+SMIC_MENSUEL = 1897.35        # € brut par mois (151,67 h), en vigueur au 1er décembre 2026
+SMIC_DATE = "1er décembre 2026"   # date de validité affichée sur le site (« valeurs au 1er novembre 2026 »)
+SMIC_SOURCE = ("Service-public.fr, Smic (F2300), vérifié le 5 décembre 2026", "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300")
 
 SEUIL_AAH_PART = 0.30         # D821-9 CSS : abattement de 80 % jusqu'à 30 % du Smic brut mensuel
 SEUIL_AEEH_PART = 0.55        # AEEH : revenus professionnels de l'enfant au plus 55 % du Smic brut mensuel
